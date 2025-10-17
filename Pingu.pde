@@ -1,7 +1,6 @@
 class Pinguin{
   float x, y, dx, dy, size;
-  float moveSpeed = 15;
-
+  float moveSpeed = 5;
 
   Pinguin(float x, float y, float s){
     this.x = x;
@@ -9,66 +8,61 @@ class Pinguin{
     size = s;
   }
 
-
-
   void display(){
-    pushMatrix();
-    translate(x, y);
-    scale(size / 120.0);
+  pushMatrix();
+  translate(x, y);
+  scale(size / 120.0);
 
-    // head
-    fill(#000000);
-    noStroke();
-    ellipse(327, 290, 32, 20);
+  // peak (snavel)
+  fill(#773940);
+  noStroke();
+  triangle(-5, -35, 5, -35, 0, -48);
+
+  // head
+  fill(#000000);
+  ellipse(0, -25, 32, 20);
+
 
   // arms
   fill(#000000);
-  ellipse(301, 290, 15, 55);
-  ellipse(353, 290, 15, 55);
+  ellipse(-25, 0, 15, 55);
+  ellipse(25, 0, 15, 55);
 
-  // body
+  // black body
   fill(#000000);
-  rect(300, 300, 55, 75, 100);
+  noStroke();
+  rect(-27, -20, 55, 85, 120);
+
+  // white belly
   fill(#ffffff);
-  rect(300, 300, 55, 60, 130);
+  noStroke();
+  rect(-27, 30, 55, 30, 120);
 
-  // legs
+  // feet
   fill(#e4b25f);
-  ellipse(310, 390, 25, 45);
-  ellipse(345, 390, 25, 45);
-
+  strokeWeight(3);
+  ellipse(-15, 75, 25, 45);
+  ellipse(15, 75, 25, 45);
 
   popMatrix();
   }
-
 
   void update() {
     x += dx;
     y += dy;
 
-    if (x < 0) {
-      x = 0;
-      dx = 0;
-    }
-    if (x > width - size) {
-      x = width - size;
-      dx = 0;
-    }
-    if (y < 0) {
-      y = 0;
-      dy = 0;
-    }
-    if (y > height - size) {
-      y = height - size;
-      dy = 0;
-    }
+  float halfSize = size / 2;
+  if (x < halfSize) x = halfSize;
+  if (x > width - halfSize) x = width - halfSize;
+  if (y < halfSize) y = halfSize;
+  if (y > height - halfSize) y = height - halfSize;
   }
 
   void setDirection(boolean up, boolean down, boolean left, boolean right) {
     dx = 0;
     dy = 0;
     if (up)    dy = -moveSpeed;
-    if (down)  dy = moveSpeed;
+    if (down)    dy = moveSpeed;
     if (right) dx = moveSpeed;
     if (left)  dx = -moveSpeed;
   }
